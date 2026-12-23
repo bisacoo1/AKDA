@@ -9,13 +9,22 @@ type InstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
 };
 
+let capturedInstallPrompt: InstallPromptEvent | null = null;
+
+if (Platform.OS === 'web' && typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    capturedInstallPrompt = event as InstallPromptEvent;
+  });
+}
+
 function isAppInstalled() {
   return window.matchMedia('(display-mode: standalone)').matches
     || (navigator as Navigator & { standalone?: boolean }).standalone === true;
 }
 
 export function InstallAppPrompt() {
-  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
+  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(() => capturedInstallPrompt);
   const [isInstalled, setIsInstalled] = useState(
     () => Platform.OS === 'web' && typeof window !== 'undefined' && isAppInstalled(),
   );
@@ -97,6 +106,7 @@ export function InstallAppPrompt() {
       await installPrompt.prompt();
       const choice = await installPrompt.userChoice;
       setInstallPrompt(null);
+      capturedInstallPrompt = null;
       if (choice.outcome === 'accepted') setIsInstalled(true);
       else setShowInstructions(true);
     } catch (error) {
@@ -151,7 +161,7 @@ export function InstallAppPrompt() {
               accessibilityLabel={showInstructions ? 'Show app installation instructions' : 'Install AKDA'}
               style={({ pressed }) => [styles.installButton, pressed && styles.pressed]}
             >
-              <Text style={styles.installButtonText}>{installPrompt ? 'Install app' : 'How to install'}</Text>
+              <Text style={styles.installButtonText}>Install app</Text>
             </Pressable>
             <Pressable
               onPress={() => setIsDismissed(true)}
