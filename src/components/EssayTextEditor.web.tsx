@@ -81,6 +81,9 @@ export default function EssayTextEditor({
   const lastChangeRef = useRef<{ value: string; html?: string } | null>(null);
   const [toolbarPosition, setToolbarPosition] = useState<{ left: number; top: number } | null>(null);
   const flattenedStyle = StyleSheet.flatten(style) ?? {};
+  const editorFontSize = typeof flattenedStyle.fontSize === 'number'
+    ? Math.max(16, flattenedStyle.fontSize)
+    : 16;
 
   useEffect(() => {
     const editor = editorRef.current;
@@ -147,7 +150,7 @@ export default function EssayTextEditor({
     overflowWrap: 'anywhere',
     color: flattenedStyle.color as string | undefined,
     fontFamily: flattenedStyle.fontFamily as string | undefined,
-    fontSize: flattenedStyle.fontSize as number | undefined,
+    fontSize: editorFontSize,
     lineHeight: flattenedStyle.lineHeight == null ? undefined : `${flattenedStyle.lineHeight}px`,
     fontWeight: flattenedStyle.fontWeight as string | undefined,
     fontStyle: flattenedStyle.fontStyle as string | undefined,
@@ -231,7 +234,7 @@ export default function EssayTextEditor({
         pointerEvents: 'none',
         color: '#8B8799',
         fontFamily: flattenedStyle.fontFamily as string | undefined,
-        fontSize: flattenedStyle.fontSize as number | undefined,
+        fontSize: editorFontSize,
       },
     }, placeholder),
     toolbar,

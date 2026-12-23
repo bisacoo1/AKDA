@@ -633,7 +633,7 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 0,
     color: colors.ink,
-    fontSize: 14,
+    fontSize: Platform.OS === 'web' ? 16 : 14,
     fontFamily: 'PlusJakartaSans_600SemiBold',
   },
   fontSizeUnit: {

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { MagnifyingGlassIcon, NotebookIcon, XIcon } from 'phosphor-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -160,7 +160,7 @@ const styles = StyleSheet.create({
     minHeight: 50,
     paddingVertical: spacing.xs,
     color: colors.ink,
-    fontSize: 13,
+    fontSize: Platform.OS === 'web' ? 16 : 13,
     fontFamily: 'PlusJakartaSans_400Regular',
   },
   clearSearch: {

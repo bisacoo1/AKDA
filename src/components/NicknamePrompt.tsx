@@ -157,7 +157,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     color: colors.ink,
     backgroundColor: colors.ivory,
-    fontSize: 15,
+    fontSize: Platform.OS === 'web' ? 16 : 15,
     fontFamily: 'PlusJakartaSans_500Medium',
   },
   error: {

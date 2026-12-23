@@ -12,6 +12,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 
 import { NicknamePrompt } from '../components/NicknamePrompt';
+import { InstallAppPrompt } from '../components/InstallAppPrompt';
 import { AppProvider, useApp } from '../context/AppProvider';
 import { colors } from '../theme';
 
@@ -48,6 +49,7 @@ function AppShell() {
           <Text style={styles.errorText}>{error}</Text>
         </View>
       ) : null}
+      <InstallAppPrompt />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: 'transparent' } }}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="editor" options={{ animation: 'slide_from_right' }} />

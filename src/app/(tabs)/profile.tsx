@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ArrowUpRightIcon, BookOpenTextIcon, UserCircleIcon } from 'phosphor-react-native';
 
@@ -347,7 +347,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     color: colors.ink,
     backgroundColor: colors.ivory,
-    fontSize: 14,
+    fontSize: Platform.OS === 'web' ? 16 : 14,
     fontFamily: 'PlusJakartaSans_500Medium',
   },
   saveButton: {

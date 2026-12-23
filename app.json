@@ -26,7 +26,14 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "name": "AKDA Writing App",
+      "shortName": "AKDA",
+      "display": "standalone",
+      "themeColor": "#F7FCF9",
+      "backgroundColor": "#FFF9F3",
+      "startUrl": "/",
+      "scope": "/"
     },
     "plugins": [
       "expo-font",
