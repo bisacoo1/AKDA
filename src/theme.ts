@@ -1,0 +1,31 @@
+export const colors = {
+  ivory: '#FFF9F3',
+  surface: '#FFFFFF',
+  glass: 'rgba(255,255,255,0.88)',
+  glassBorder: 'rgba(255,202,156,0.38)',
+  backgroundGradient: 'linear-gradient(145deg, #FFF9F3 0%, #FFF3E8 56%, #EDF4FF 100%)',
+  heroGradient: 'linear-gradient(125deg, #FFF0DF 0%, #FFDDAA 58%, #F5C99A 100%)',
+  accentGradient: 'linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)',
+  lavender: '#EDF4FF',
+  lilac: '#FFF0DF',
+  ink: '#241F1A',
+  secondaryInk: '#685F56',
+  sage: '#DDF4E8',
+  stone: '#F4EEE7',
+  border: '#E8D9CA',
+  muted: '#81786F',
+  purple: '#F97316',
+  purpleDark: '#9A3412',
+  green: '#28765A',
+  white: '#FFFFFF',
+  error: '#9B3737',
+} as const;
+
+export const spacing = {
+  xs: 4,
+  sm: 8,
+  md: 16,
+  lg: 24,
+  xl: 32,
+  xxl: 40,
+} as const;
